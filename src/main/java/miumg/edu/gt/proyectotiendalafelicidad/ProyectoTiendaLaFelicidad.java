@@ -16,6 +16,7 @@ public class ProyectoTiendaLaFelicidad {
     public static void main(String[] args) {
 
         login();
+        System.out.println(" xd");
     }
 
 //ventana login xd
