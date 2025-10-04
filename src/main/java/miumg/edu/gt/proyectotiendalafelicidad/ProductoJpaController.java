@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.persistence.EntityManager;
 import javax.persistence.EntityManagerFactory;
+import javax.persistence.NoResultException;
 import miumg.edu.gt.proyectotiendalafelicidad.db.DetalleCompra;
 import miumg.edu.gt.proyectotiendalafelicidad.db.Producto;
 import miumg.edu.gt.proyectotiendalafelicidad.exceptions.IllegalOrphanException;
@@ -281,5 +282,34 @@ public class ProductoJpaController implements Serializable {
             em.close();
         }
     }
+    public void crearOActualizarProducto(String nombre, String descripcion, int stock, Categoria categoria) {
+    EntityManager em = getEntityManager();
+    em.getTransaction().begin();
+
+    Producto producto;
+    try {
+        producto = em.createQuery(
+                    "SELECT p FROM Producto p WHERE p.nombre = :nombre AND p.idCategoria = :cat",
+                    Producto.class)
+                    .setParameter("nombre", nombre)
+                    .setParameter("cat", categoria)
+                    .getSingleResult();
+        // Si existe, actualizarlo
+        producto.setDescripcion(descripcion);
+        producto.setStock(stock); // <-- aquí
+        em.merge(producto);
+    } catch (NoResultException e) {
+        // Si no existe, crear uno nuevo
+        producto = new Producto();
+        producto.setNombre(nombre);
+        producto.setDescripcion(descripcion);
+        producto.setStock(stock); // <-- aquí
+        producto.setIdCategoria(categoria);
+        em.persist(producto);
+    }
+
+    em.getTransaction().commit();
+    em.close();
+}
     
 }

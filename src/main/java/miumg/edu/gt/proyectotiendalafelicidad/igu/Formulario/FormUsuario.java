@@ -65,8 +65,7 @@ public class FormUsuario extends javax.swing.JInternalFrame {
         ComboBoxEstado = new javax.swing.JComboBox<>();
         jButton1 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -121,8 +120,6 @@ public class FormUsuario extends javax.swing.JInternalFrame {
             }
         });
 
-        txtApellidoUsuario.setText("txtApellido");
-
         jButton1.setText("Crear");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -132,9 +129,12 @@ public class FormUsuario extends javax.swing.JInternalFrame {
 
         jLabel1.setText("jLabel1");
 
-        jButton2.setText("Cancelar");
-
-        jButton3.setText("Limpiar");
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -175,10 +175,8 @@ public class FormUsuario extends javax.swing.JInternalFrame {
                 .addContainerGap(161, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jButton3)
+                .addComponent(btnLimpiar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jButton1)
                 .addGap(28, 28, 28))
         );
@@ -208,8 +206,7 @@ public class FormUsuario extends javax.swing.JInternalFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton1)
-                    .addComponent(jButton2)
-                    .addComponent(jButton3))
+                    .addComponent(btnLimpiar))
                 .addGap(14, 14, 14))
         );
 
@@ -251,7 +248,7 @@ public class FormUsuario extends javax.swing.JInternalFrame {
             String apellido = txtApellidoUsuario.getText();
             String username = txtUsername.getText();
             String password = txtPassword.getText();
-            boolean estado = ComboBoxEstado.getSelectedIndex() == 0; 
+            boolean estado = ComboBoxEstado.getSelectedIndex() == 1; // true si "Activo"
 
             // Obtener el rol seleccionado del ComboBox
             Rol rolSeleccionado = (Rol) ComboBoxRol.getSelectedItem();
@@ -271,38 +268,48 @@ public class FormUsuario extends javax.swing.JInternalFrame {
     private void txtNombreUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreUsuarioActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtNombreUsuarioActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        txtNombreUsuario.setText("");
+        txtApellidoUsuario.setText("");
+        txtUsername.setText("");
+        txtPassword.setText("");
+        jLabel1.setText(""); 
+
+        ComboBoxRol.setSelectedIndex(-1);  
+        ComboBoxEstado.setSelectedIndex(-1); 
+    }//GEN-LAST:event_btnLimpiarActionPerformed
     private EntityManagerFactory emf = Persistence.createEntityManagerFactory("TiendaLaFelicidad");
 
     private void llenarComboRoles() {
 
         RolJpaController rolController = new RolJpaController(emf);
-    List<Rol> roles = rolController.findRolEntities();
+        List<Rol> roles = rolController.findRolEntities();
 
-    ComboBoxRol.removeAllItems();
-    for (Rol r : roles) {
-        ComboBoxRol.addItem(r);
-    }
-
-    ComboBoxRol.setRenderer(new DefaultListCellRenderer() {
-        @Override
-        public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
-            super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-            if (value instanceof Rol) {
-                Rol rol = (Rol) value;
-                setText(rol.getNombreRol());
-            }
-            return this;
+        ComboBoxRol.removeAllItems();
+        for (Rol r : roles) {
+            ComboBoxRol.addItem(r);
         }
-    });
+
+        ComboBoxRol.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof Rol) {
+                    Rol rol = (Rol) value;
+                    setText(rol.getNombreRol());
+                }
+                return this;
+            }
+        });
     }
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JComboBox<String> ComboBoxEstado;
     private javax.swing.JComboBox<Rol> ComboBoxRol;
+    private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JDesktopPane jDesktopPrincipal;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
